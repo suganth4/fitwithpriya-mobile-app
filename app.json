@@ -38,7 +38,22 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/Inter/static/Inter_18pt-Bold.ttf",
+            "./assets/Inter/static/Inter_18pt-ExtraBold.ttf",
+            "./assets/Inter/static/Inter_18pt-Medium.ttf",
+            "./assets/Inter/static/Inter_18pt-Regular.ttf",
+            "./assets/Inter/static/Inter_18pt-SemiBold.ttf",
+            "./assets/Inter/static/Inter_18pt-Light.ttf"
+          ]
+        }
+      ],
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

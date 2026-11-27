@@ -1,24 +1,28 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { LoadingProvider } from '@/src/context/LoadingContext';
+import { useFonts } from 'expo-font';
+import { SplashScreen, Stack } from "expo-router";
+import { useEffect } from 'react';
+import '../global.css';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const [fontLoaded] = useFonts({
+    'inter-regular': require('../assets/Inter/static/Inter_18pt-Regular.ttf'),
+    'inter-bold': require('../assets/Inter/static/Inter_18pt-Bold.ttf'),
+    'inter-medium': require('../assets/Inter/static/Inter_18pt-Medium.ttf'),
+    'inter-semibold': require('../assets/Inter/static/Inter_18pt-SemiBold.ttf'),
+    'inter-extrabold': require('../assets/Inter/static/Inter_18pt-ExtraBold.ttf'),
+    'inter-light': require('../assets/Inter/static/Inter_18pt-Light.ttf'),
+  });
 
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+  useEffect(() => {
+    if (fontLoaded) {
+      SplashScreen.hideAsync()
+    }
+  }, [fontLoaded]);
+
+  if (!fontLoaded) return null;
+
+  return <LoadingProvider>
+    <Stack screenOptions={{ headerShown: false }} />
+  </LoadingProvider>;
 }

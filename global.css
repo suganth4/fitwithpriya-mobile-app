@@ -1,0 +1,89 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+ 
+@import "nativewind/theme";
+
+@theme {
+    --color-background: #F7FAF6;
+    --color-surface: #FFFFFF;
+    --color-ink: #182720;
+    --color-lime: #C8FF5F;
+    --color-olive: #466416;
+    --color-violet: #8B7CF8;
+    --color-success: #16835C;
+    --color-border: #D8E5D8;
+    --color-error: #B93652;
+
+    --font-inter: "inter-regular";
+    --font-inter-light: "inter-light";
+    --font-inter-bold: "inter-bold";
+    --font-inter-semibold: "inter-semibold";
+    --font-inter-medium: "inter-medium";
+    --font-inter-extrabold: "inter-extrabold";
+
+--spacing-0: 0px;
+    --spacing-1: 4px;
+    --spacing-2: 8px;
+    --spacing-3: 12px;
+    --spacing-4: 16px;
+    --spacing-5: 20px;
+    --spacing-6: 24px;
+    --spacing-7: 28px;
+    --spacing-8: 32px;
+    --spacing-9: 36px;
+    --spacing-10: 40px;
+    --spacing-11: 44px;
+    --spacing-12: 48px;
+    --spacing-13: 52px;
+    --spacing-14: 56px;
+    --spacing-16: 64px;
+    --spacing-18: 72px;
+    --spacing-20: 80px;
+    --spacing-24: 96px;
+    --spacing-30: 120px;
+
+}
+
+/* Keep Inter above React Native Web's default text reset in the CSS cascade. */
+@layer utilities {
+    .font-inter {
+        font-family: var(--font-inter);
+    }
+
+    .font-inter-light {
+        font-family: var(--font-inter-light);
+    }
+
+    .font-inter-bold {
+        font-family: var(--font-inter-bold);
+    }
+
+    .font-inter-semibold {
+        font-family: var(--font-inter-semibold);
+    }
+
+    .font-inter-medium {
+        font-family: var(--font-inter-medium);
+    }
+
+    .font-inter-extrabold {
+        font-family: var(--font-inter-extrabold);
+    }
+}
+
+@utility text1 {
+    @apply text-[#658C2A] font-inter-extrabold text-[9px] tracking-[.15em]
+}
+
+@utility text2 {
+    @apply font-inter-extrabold text-[30px] -tracking-[.05em]
+}
+
+@utility text3 {
+    @apply text-[#56695C] text-[12px]
+}
+
+@utility home-avatar {
+    @apply size-16;
+}
